@@ -2,12 +2,12 @@
 const D = window.FLEET_DATA;
 
 /* ---------- user ---------- */
-const me = Auth.current();
+const me = Auth.currentAdmin();
 if (!me) throw new Error("not logged in");
 document.getElementById("uName").textContent = me.name;
-document.getElementById("uRole").textContent = me.role || me.email;
+document.getElementById("uRole").textContent = me.role;
 document.getElementById("uAvatar").textContent = (me.name || "?").trim()[0].toUpperCase();
-document.getElementById("logout").onclick = Auth.logout;
+document.getElementById("logout").onclick = () => Auth.adminLogout();
 document.getElementById("menuToggle").onclick = () => document.getElementById("sidebar").classList.toggle("open");
 
 /* ---------- lookups ---------- */

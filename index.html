@@ -16,14 +16,14 @@
   <div class="container">
     <a href="#" class="logo"><span class="logo-mark">W</span> وصلة</a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="#track">تتبع شحنة</a></li>
       <li><a href="#features">الخدمات</a></li>
       <li><a href="#how">إزاي بنشتغل</a></li>
       <li><a href="#hubs">المخازن</a></li>
       <li><a href="#contact">تواصل معنا</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-ghost" id="navLogin">تسجيل الدخول</a>
-      <a href="login.html#register" class="btn btn-primary" id="navCta">ابدأ الآن</a>
+      <a href="admin/" class="btn btn-primary" id="navCta">🔐 دخول الإدارة</a>
       <button class="burger" id="burger" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -37,8 +37,8 @@
       <h1 class="reveal d1">شحناتك توصل <span class="grad-text typed" id="typed"></span></h1>
       <p class="lead reveal d2">وصلة بتربطك بأسطول كامل من الموتوسيكلات والفانات والتريلات، ولوحة تحكم بتوريك كل رحلة، كل سواق، وكل جنيه بيتصرف على الوقود والصيانة.</p>
       <div class="hero-cta reveal d3">
-        <a href="login.html" class="btn btn-primary">ادخل لوحة التحكم ←</a>
-        <a href="#features" class="btn btn-ghost">اعرف أكتر</a>
+        <a href="#track" class="btn btn-primary">تتبع شحنتك ←</a>
+        <a href="admin/" class="btn btn-ghost">لوحة الإدارة</a>
       </div>
     </div>
 
@@ -74,6 +74,24 @@
     <div class="stat reveal d3"><b class="grad-text" data-count="customers">0</b><span>عميل بيثق فينا</span></div>
   </div>
 </div>
+
+<section id="track">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">تتبع شحنة</span>
+      <h2>شحنتك فين دلوقتي؟</h2>
+      <p>اكتب رقم الشحنة وشوف حالتها، السواق، والطريق اللي ماشية فيه.</p>
+    </div>
+    <div class="track-box">
+      <form class="track-form" id="trackForm">
+        <input id="trackInput" placeholder="TR00015" aria-label="رقم الشحنة" autocomplete="off">
+        <button class="btn btn-primary" type="submit">تتبع</button>
+      </form>
+      <div class="track-samples" id="samples">أرقام للتجربة:</div>
+      <div id="trackResult"></div>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="container">
@@ -116,8 +134,8 @@
   <div class="container">
     <div class="cta reveal">
       <h2>جاهز تشوف أرقامك؟</h2>
-      <p>سجّل دخولك وافتح لوحة التحكم الكاملة للأسطول.</p>
-      <a href="login.html" class="btn">افتح الداشبورد</a>
+      <p>مدير النظام يقدر يدخل لوحة الإدارة ويتابع كل أرقام الأسطول.</p>
+      <a href="admin/" class="btn">دخول لوحة الإدارة</a>
     </div>
   </div>
 </section>
@@ -131,6 +149,7 @@
 
 <script src="data.js"></script>
 <script src="auth.js"></script>
+<script src="track.js"></script>
 <script src="landing.js"></script>
 </body>
 </html>

@@ -10,12 +10,20 @@ document.getElementById("burger").onclick = () => document.getElementById("navLi
 document.querySelectorAll(".nav-links a").forEach(a => a.onclick = () => document.getElementById("navLinks").classList.remove("open"));
 
 // logged-in state
-const me = Auth.current();
-if (me) {
-  document.getElementById("navLogin").style.display = "none";
+// admin already signed in → go straight to the dashboard
+if (Auth.currentAdmin()) {
   const cta = document.getElementById("navCta");
-  cta.textContent = "لوحة التحكم"; cta.href = "dashboard.html";
+  cta.textContent = "لوحة الإدارة"; cta.href = "admin/dashboard.html";
 }
+
+// shipment tracking (public, no login needed)
+const tInput = document.getElementById("trackInput"), tOut = document.getElementById("trackResult");
+function track(q) { tInput.value = Track.normalize(q); tOut.innerHTML = Track.render(q); }
+document.getElementById("trackForm").onsubmit = e => { e.preventDefault(); if (tInput.value.trim()) track(tInput.value); };
+Track.samples().forEach(id => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = id; b.onclick = () => track(id);
+  document.getElementById("samples").appendChild(b);
+});
 
 // typing effect
 const words = ["أسرع", "بأمان", "في معادها", "لكل مصر"];
