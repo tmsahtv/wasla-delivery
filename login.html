@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول | وصلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <aside class="auth-side">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <a href="index.html" class="logo"><span class="logo-mark">W</span> وصلة</a>
+    <h2>تحكم في أسطولك<br><span class="grad-text">بالأرقام الحقيقية</span></h2>
+    <p>رحلات، سواقين، وقود، صيانة وتقييمات العملاء… كله في داشبورد واحد.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="tabs" id="tabs">
+        <span class="slider"></span>
+        <button class="active" data-tab="login">تسجيل الدخول</button>
+        <button data-tab="register">حساب جديد</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+
+      <form id="loginForm" class="form-panel" novalidate>
+        <h1>أهلاً بيك تاني 👋</h1>
+        <p class="sub">ادخل بياناتك عشان تفتح لوحة التحكم</p>
+        <div class="field"><label>اسم المستخدم أو البريد</label><input type="text" name="email" required dir="ltr" autocomplete="username" placeholder="mohamed"></div>
+        <div class="field"><label>كلمة المرور</label><input type="password" name="password" required dir="ltr" placeholder="••••••••"><button type="button" class="toggle-pass">👁️</button></div>
+        <div class="row-between"><label><input type="checkbox" name="remember" checked> افتكرني</label><a href="#" id="forgot">نسيت كلمة المرور؟</a></div>
+        <button class="btn btn-primary btn-block" type="submit">دخول</button>
+      </form>
+
+      <form id="registerForm" class="form-panel" style="display:none" novalidate>
+        <h1>اعمل حساب جديد ✨</h1>
+        <p class="sub">ثواني وتكون جوه</p>
+        <div class="field"><label>الاسم</label><input name="name" required placeholder="اسمك بالكامل"></div>
+        <div class="field"><label>البريد الإلكتروني</label><input type="email" name="email" required dir="ltr" placeholder="name@example.com"></div>
+        <div class="field"><label>كلمة المرور (٦ حروف على الأقل)</label><input type="password" name="password" required minlength="6" dir="ltr"><button type="button" class="toggle-pass">👁️</button></div>
+        <div class="field"><label>تأكيد كلمة المرور</label><input type="password" name="confirm" required dir="ltr"></div>
+        <button class="btn btn-primary btn-block" type="submit">إنشاء الحساب</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script>
+Auth.seed();
+if (Auth.current()) location.replace("dashboard.html");
+
+const tabs = document.getElementById("tabs"), msg = document.getElementById("msg");
+const lf = document.getElementById("loginForm"), rf = document.getElementById("registerForm");
+const show = (text, type = "err") => { msg.textContent = text; msg.className = "msg " + type; };
+const clear = () => { msg.className = "msg"; };
+const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
+
+function setTab(t) {
+  tabs.classList.toggle("reg", t === "register");
+  tabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  lf.style.display = t === "login" ? "" : "none";
+  rf.style.display = t === "register" ? "" : "none";
+  clear();
+}
+tabs.querySelectorAll("button").forEach(b => b.onclick = () => setTab(b.dataset.tab));
+if (location.hash === "#register") setTab("register");
+
+document.querySelectorAll(".toggle-pass").forEach(b => b.onclick = () => {
+  const i = b.previousElementSibling; i.type = i.type === "password" ? "text" : "password";
+});
+document.getElementById("forgot").onclick = e => { e.preventDefault(); show("تواصل مع مدير النظام لاستعادة كلمة المرور.", "ok"); };
+
+lf.onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(lf);
+  if (!f.get("email") || !f.get("password")) { show("من فضلك اكتب اسم المستخدم وكلمة المرور"); return shake(lf); }
+  try {
+    await Auth.login(f.get("email"), f.get("password"), f.get("remember"));
+    show("تم تسجيل الدخول… جاري التحويل", "ok");
+    setTimeout(() => location.href = "dashboard.html", 600);
+  } catch (err) { show(err.message); shake(lf); }
+};
+
+rf.onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(rf);
+  const email = String(f.get("email") || "");
+  if (!f.get("name") || !/^\S+@\S+\.\S+$/.test(email)) { show("اكتب اسم وبريد إلكتروني صحيح"); return shake(rf); }
+  if (String(f.get("password")).length < 6) { show("كلمة المرور لازم تكون ٦ حروف على الأقل"); return shake(rf); }
+  if (f.get("password") !== f.get("confirm")) { show("كلمتين المرور مش متطابقين"); return shake(rf); }
+  try {
+    await Auth.register(f.get("name"), email, f.get("password"));
+    await Auth.login(email, f.get("password"), true);
+    show("تم إنشاء الحساب بنجاح 🎉", "ok");
+    setTimeout(() => location.href = "dashboard.html", 700);
+  } catch (err) { show(err.message); shake(rf); }
+};
+</script>
+</body>
+</html>
