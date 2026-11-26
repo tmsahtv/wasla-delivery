@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>دخول الإدارة | وصلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .admin-wrap{min-height:100vh;display:grid;place-items:center;padding:2rem;position:relative;overflow:hidden}
+  .admin-card{width:min(420px,100%);background:rgba(21,29,59,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:2.4rem 2rem;box-shadow:var(--shadow);position:relative;z-index:2;animation:fadeUp .6s ease}
+  .admin-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--brand2);background:rgba(255,176,58,.1);border:1px solid rgba(255,176,58,.25);padding:.25rem .8rem;border-radius:999px;margin:1.2rem 0 .6rem}
+  .admin-card h1{font-size:1.7rem;font-weight:900}
+  .admin-card .sub{color:var(--muted);margin-bottom:1.6rem}
+  .lock{width:64px;height:64px;border-radius:20px;background:var(--grad);display:grid;place-items:center;font-size:1.8rem;box-shadow:0 12px 30px rgba(255,90,54,.4)}
+  .back{display:block;text-align:center;margin-top:1.3rem;color:var(--muted);font-size:.9rem}
+  .back:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="admin-card">
+    <div class="lock">🔐</div>
+    <span class="admin-badge">● منطقة الإدارة</span>
+    <h1>لوحة إدارة وصلة</h1>
+    <p class="sub">الدخول ده للمدير فقط</p>
+    <div id="msg" class="msg"></div>
+    <form id="adminForm" novalidate>
+      <div class="field"><label for="aUser">اسم المستخدم</label><input id="aUser" name="user" required dir="ltr" autocomplete="username"></div>
+      <div class="field"><label for="aPass">كلمة المرور</label><input id="aPass" type="password" name="password" required dir="ltr" autocomplete="current-password"><button type="button" class="toggle-pass" aria-label="إظهار كلمة المرور">👁️</button></div>
+      <button class="btn btn-primary btn-block" type="submit">دخول لوحة الإدارة</button>
+    </form>
+    <a class="back" href="../">← الرجوع للموقع</a>
+  </div>
+</div>
+
+<script src="../auth.js"></script>
+<script>
+if (Auth.currentAdmin()) location.replace("dashboard.html");
+const form = document.getElementById("adminForm"), msg = document.getElementById("msg");
+const show = (t, type = "err") => { msg.textContent = t; msg.className = "msg " + type; };
+document.querySelector(".toggle-pass").onclick = () => { const i = document.getElementById("aPass"); i.type = i.type === "password" ? "text" : "password"; };
+form.onsubmit = async e => {
+  e.preventDefault();
+  const f = new FormData(form);
+  try {
+    await Auth.adminLogin(String(f.get("user") || ""), String(f.get("password") || ""));
+    show("أهلاً بيك… جاري فتح لوحة الإدارة", "ok");
+    setTimeout(() => location.href = "dashboard.html", 500);
+  } catch (err) {
+    show(err.message);
+    form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+  }
+};
+</script>
+</body>
+</html>
